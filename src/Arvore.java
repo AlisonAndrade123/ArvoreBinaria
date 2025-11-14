@@ -1,0 +1,76 @@
+public class Arvore {
+
+    private No raiz;
+
+    public Arvore() {
+        this.raiz = null;
+    }
+
+    public void inserir(int valor) {
+        raiz = inserirRecursivo(raiz, valor);
+    }
+
+    private No inserirRecursivo(No noAtual, int valor) {
+        if (noAtual == null) {
+            return new No(valor);
+        }
+
+        if (valor < noAtual.getValor()) {
+            noAtual.setEsquerda(inserirRecursivo(noAtual.getEsquerda(), valor));
+        } else if (valor > noAtual.getValor()) {
+            noAtual.setDireita(inserirRecursivo(noAtual.getDireita(), valor));
+        }
+        return noAtual;
+    }
+
+    public boolean buscar(int valor) {
+        return buscarRecursivo(raiz, valor);
+    }
+
+    private boolean buscarRecursivo(No noAtual, int valor) {
+        if (noAtual == null) {
+            return false;
+        }
+
+        if (valor == noAtual.getValor()) {
+            return true;
+        }
+
+        if (valor < noAtual.getValor()) {
+            return buscarRecursivo(noAtual.getEsquerda(), valor);
+        } else {
+            return buscarRecursivo(noAtual.getDireita(), valor);
+        }
+    }
+
+    public void remover(int valor) {
+        raiz = removerRecursivo(raiz, valor);
+    }
+
+    private No removerRecursivo(No noAtual, int valor) {
+        if (noAtual == null) {
+            return null;
+        }
+
+        if (valor < noAtual.getValor()) {
+            noAtual.setEsquerda(removerRecursivo(noAtual.getEsquerda(), valor));
+        } else if (valor > noAtual.getValor()) {
+            noAtual.setDireita(removerRecursivo(noAtual.getDireita(), valor));
+        } else {
+            if (noAtual.getEsquerda() == null) {
+                return noAtual.getDireita();
+            } else if (noAtual.getDireita() == null) {
+                return noAtual.getEsquerda();
+            }
+
+            int menorValorNaDireita = encontrarMenorValor(noAtual.getDireita());
+            noAtual.valor = menorValorNaDireita;
+            noAtual.setDireita(removerRecursivo(noAtual.getDireita(), menorValorNaDireita));
+        }
+        return noAtual;
+    }
+
+    private int encontrarMenorValor(No no) {
+        return no.getEsquerda() == null ? no.getValor() : encontrarMenorValor(no.getEsquerda());
+    }
+}
