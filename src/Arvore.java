@@ -73,4 +73,46 @@ public class Arvore {
     private int encontrarMenorValor(No no) {
         return no.getEsquerda() == null ? no.getValor() : encontrarMenorValor(no.getEsquerda());
     }
+
+    public void percorrerEmOrdem() {
+        System.out.print("Percurso Em Ordem: ");
+        percorrerEmOrdemRecursivo(raiz);
+        System.out.println();
+    }
+
+    private void percorrerEmOrdemRecursivo(No no) {
+        if (no != null) {
+            percorrerEmOrdemRecursivo(no.getEsquerda());
+            System.out.print(no.getValor() + " ");
+            percorrerEmOrdemRecursivo(no.getDireita());
+        }
+    }
+
+    public void percorrerPreOrdem() {
+        System.out.print("Percurso Pré-Ordem: ");
+        percorrerPreOrdemRecursivo(raiz);
+        System.out.println();
+    }
+
+    private void percorrerPreOrdemRecursivo(No no) {
+        if (no != null) {
+            System.out.print(no.getValor() + " ");
+            percorrerPreOrdemRecursivo(no.getEsquerda());
+            percorrerPreOrdemRecursivo(no.getDireita());
+        }
+    }
+
+    public void percorrerPosOrdem() {
+        System.out.print("Percurso Pós-Ordem: ");
+        percorrerPosOrdemRecursivo(raiz);
+        System.out.println();
+    }
+
+    private void percorrerPosOrdemRecursivo(No no) {
+        if (no != null) {
+            percorrerPosOrdemRecursivo(no.getEsquerda());
+            percorrerPosOrdemRecursivo(no.getDireita());
+            System.out.print(no.getValor() + " ");
+        }
+    }
 }
